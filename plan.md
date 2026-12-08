@@ -100,7 +100,7 @@ Indekss: `ideas (created_at desc)`.
 - [ ] Pārbaude: toggle strādā, dubultklikšķis nerada dublikātu (unique constraint)
 
 ## Fāze 5 – Leaderboard
-- [ ] `/leaderboard`: top 10 pēc 🔥 skaita
+- [ ] `/leaderboard`: top 10 pēc 🔥 skaita (tikai ielogotiem, viesi → `/login`)
 - [ ] Navigācija headerī: Feed / Leaderboard
 
 ## Fāze 6 – Deploy
