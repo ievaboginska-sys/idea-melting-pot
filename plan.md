@@ -75,7 +75,7 @@ Indekss: `ideas (created_at desc)`.
 | UPDATE | — | nav policy → aizliegts |
 | DELETE | `authenticated` | `using (user_id = auth.uid())` |
 
-- [ ] Uzrakstīt `supabase/schema.sql`
+- [x] Uzrakstīt `supabase/schema.sql`
 - [ ] Jūs palaižat SQL Editor, pārbaudām Table Editor
 - [ ] Supabase Auth: izslēgt "Confirm email" (Authentication → Providers/Sign In → Email)
 
