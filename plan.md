@@ -80,10 +80,10 @@ Indekss: `ideas (created_at desc)`.
 - [ ] Supabase Auth: izslēgt "Confirm email" (Authentication → Providers/Sign In → Email)
 
 ## Fāze 2 – Supabase klients + Auth
-- [ ] Pārbaudīt aktuālo `@supabase/ssr` Next.js dokumentāciju (server client, browser client, `proxy.ts`/middleware sesijas atjaunošanai – Next 16 nosaukums jāpārbauda)
-- [ ] `src/lib/supabase/client.ts`, `server.ts`, sesijas atjaunošana
-- [ ] Lapas: `/login`, `/signup` (email + parole), Server Actions
-- [ ] Izlogošanās poga headerī, headerī redzams, kurš ielogojies
+- [x] Pārbaudīt aktuālo `@supabase/ssr` Next.js dokumentāciju (Next 16 → `src/proxy.ts`, `getClaims()`)
+- [x] `src/lib/supabase/server.ts`, `src/lib/supabase/proxy.ts` + `src/proxy.ts` (sesijas atjaunošana, /leaderboard un /ideas tikai ielogotiem)
+- [x] Lapas: `/login`, `/signup` (email + parole), Server Actions
+- [x] Izlogošanās poga headerī, headerī redzams, kurš ielogojies
 - [ ] Pārbaude: reģistrēties → ielogoties → izlogoties
 
 ## Fāze 3 – Idejas (CRUD)
