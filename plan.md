@@ -76,39 +76,39 @@ Indekss: `ideas (created_at desc)`.
 | DELETE | `authenticated` | `using (user_id = auth.uid())` |
 
 - [x] Uzrakstīt `supabase/schema.sql`
-- [ ] Jūs palaižat SQL Editor, pārbaudām Table Editor
-- [ ] Supabase Auth: izslēgt "Confirm email" (Authentication → Providers/Sign In → Email)
+- [x] Jūs palaižat SQL Editor, pārbaudām Table Editor
+- [x] Supabase Auth: izslēgt "Confirm email" (Authentication → Providers/Sign In → Email)
 
 ## Fāze 2 – Supabase klients + Auth
 - [x] Pārbaudīt aktuālo `@supabase/ssr` Next.js dokumentāciju (Next 16 → `src/proxy.ts`, `getClaims()`)
 - [x] `src/lib/supabase/server.ts`, `src/lib/supabase/proxy.ts` + `src/proxy.ts` (sesijas atjaunošana, /leaderboard un /ideas tikai ielogotiem)
 - [x] Lapas: `/login`, `/signup` (email + parole), Server Actions
 - [x] Izlogošanās poga headerī, headerī redzams, kurš ielogojies
-- [ ] Pārbaude: reģistrēties → ielogoties → izlogoties
+- [x] Pārbaude: reģistrēties → ielogoties → izlogoties
 
 ## Fāze 3 – Idejas (CRUD)
 - [x] Sākumlapa `/`: ielogotam – visas idejas no `idea_stats` (jaunākās augšā, autors, reakciju skaiti); viesim – `idea_previews()` + aicinājums ielogoties
 - [x] Forma jaunai idejai (tikai ielogotiem)
 - [x] Labot/dzēst pogas redzamas tikai autoram; labošana `/ideas/[id]/edit`
 - [x] Server Actions + `revalidatePath`
-- [ ] Pārbaude: ar 2 lietotājiem – B nevar labot/dzēst A ideju (arī RLS līmenī)
+- [x] Pārbaude: ar 2 lietotājiem – B nevar labot/dzēst A ideju (arī RLS līmenī)
 
 ## Fāze 4 – Reakcijas
 - [x] 4 pogas: 🔥 I'd build this, 🤯 Crazy, 😂 Funny, 💡 Smart, ar skaitu
 - [x] Izcelta, ja es jau esmu nospiedis; klikšķis = pievienot / noņemt
 - [x] Uz savām idejām pogas atslēgtas (skaiti redzami)
-- [ ] Pārbaude: toggle strādā, dubultklikšķis nerada dublikātu (unique constraint)
+- [x] Pārbaude: toggle strādā, dubultklikšķis nerada dublikātu (unique constraint)
 
 ## Fāze 5 – Leaderboard
 - [x] `/leaderboard`: top 10 pēc 🔥 skaita (tikai ielogotiem, viesi → `/login`)
 - [x] Navigācija headerī: Feed / Leaderboard
 
 ## Fāze 6 – Deploy
-- [ ] `npm run build` lokāli bez kļūdām
-- [ ] Push uz GitHub, imports Vercel
-- [ ] Vercel env vars: tie paši 2 publiskie mainīgie
-- [ ] Supabase Auth → URL Configuration: pievienot Vercel domēnu
-- [ ] Smoke test produkcijā
+- [x] `npm run build` lokāli bez kļūdām
+- [x] Push uz GitHub, imports Vercel
+- [x] Vercel env vars: tie paši 2 publiskie mainīgie
+- [x] Supabase Auth → URL Configuration: pievienot Vercel domēnu
+- [x] Smoke test produkcijā
 
 ---
 
