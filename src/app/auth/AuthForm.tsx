@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState } from "react";
+import { useActionState, useEffect } from "react";
 import type { AuthState } from "./actions";
 
 type Props = {
@@ -12,6 +12,12 @@ type Props = {
 export function AuthForm({ mode, action }: Props) {
   const [state, formAction, pending] = useActionState(action, { error: "" });
   const isLogin = mode === "login";
+
+  // Full page load after login/signup so the root-layout header re-renders.
+  useEffect(() => {
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- full reload on purpose
+    if (state.ok) window.location.assign("/");
+  }, [state.ok]);
 
   return (
     <div className="mx-auto w-full max-w-sm rounded-2xl border border-orange-200 bg-white p-6 shadow-sm">
@@ -49,7 +55,7 @@ export function AuthForm({ mode, action }: Props) {
           disabled={pending}
           className="rounded-lg bg-orange-500 px-4 py-2 font-semibold text-white hover:bg-orange-600 disabled:opacity-50"
         >
-          {pending ? "Please wait…" : isLogin ? "Log in" : "Sign up"}
+          {pending || state.ok ? "Please wait…" : isLogin ? "Log in" : "Sign up"}
         </button>
       </form>
       <p className="mt-4 text-sm text-gray-600">

@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import { cache } from "react";
 
 // Create a new client per request/function call – never store it globally.
 export async function createClient() {
@@ -29,10 +30,11 @@ export async function createClient() {
 }
 
 // Verified current user (getClaims checks the JWT signature), or null.
-export async function getCurrentUser() {
+// cache(): header + page share one check per request.
+export const getCurrentUser = cache(async () => {
   const supabase = await createClient();
   const { data } = await supabase.auth.getClaims();
   const claims = data?.claims;
   if (!claims) return null;
   return { id: claims.sub as string, email: (claims.email as string) ?? "" };
-}
+});

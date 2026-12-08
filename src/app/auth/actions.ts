@@ -1,10 +1,9 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 
-export type AuthState = { error: string };
+export type AuthState = { error: string; ok?: boolean };
 
 function readCredentials(formData: FormData) {
   return {
@@ -25,7 +24,8 @@ export async function login(
   if (error) return { error: error.message };
 
   revalidatePath("/", "layout");
-  redirect("/");
+  // Client does a full page load so the header picks up the new session.
+  return { error: "", ok: true };
 }
 
 export async function signup(
@@ -48,12 +48,7 @@ export async function signup(
   }
 
   revalidatePath("/", "layout");
-  redirect("/");
+  // Client does a full page load so the header picks up the new session.
+  return { error: "", ok: true };
 }
 
-export async function logout() {
-  const supabase = await createClient();
-  await supabase.auth.signOut();
-  revalidatePath("/", "layout");
-  redirect("/");
-}
