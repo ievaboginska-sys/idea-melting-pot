@@ -87,10 +87,10 @@ Indekss: `ideas (created_at desc)`.
 - [ ] Pārbaude: reģistrēties → ielogoties → izlogoties
 
 ## Fāze 3 – Idejas (CRUD)
-- [ ] Sākumlapa `/`: ielogotam – visas idejas no `idea_stats` (jaunākās augšā, autors, reakciju skaiti); viesim – `idea_previews()` + aicinājums ielogoties
-- [ ] Forma jaunai idejai (tikai ielogotiem)
-- [ ] Labot/dzēst pogas redzamas tikai autoram; labošana `/ideas/[id]/edit`
-- [ ] Server Actions + `revalidatePath`
+- [x] Sākumlapa `/`: ielogotam – visas idejas no `idea_stats` (jaunākās augšā, autors, reakciju skaiti); viesim – `idea_previews()` + aicinājums ielogoties
+- [x] Forma jaunai idejai (tikai ielogotiem)
+- [x] Labot/dzēst pogas redzamas tikai autoram; labošana `/ideas/[id]/edit`
+- [x] Server Actions + `revalidatePath`
 - [ ] Pārbaude: ar 2 lietotājiem – B nevar labot/dzēst A ideju (arī RLS līmenī)
 
 ## Fāze 4 – Reakcijas
