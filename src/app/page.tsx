@@ -3,6 +3,7 @@ import { createIdea } from "@/app/ideas/actions";
 import { IdeaCard } from "@/components/IdeaCard";
 import { IdeaForm } from "@/components/IdeaForm";
 import { formatDate, type IdeaPreview, type IdeaStats } from "@/lib/ideas";
+import { getMyReactions } from "@/lib/reactions";
 import { createClient, getCurrentUser } from "@/lib/supabase/server";
 
 export default async function Home() {
@@ -57,6 +58,7 @@ export default async function Home() {
     .select("*")
     .order("created_at", { ascending: false });
   const ideas = (data ?? []) as IdeaStats[];
+  const myReactions = await getMyReactions(supabase, user.id);
 
   return (
     <section className="flex flex-col gap-4">
@@ -67,7 +69,12 @@ export default async function Home() {
         <p className="text-center text-gray-500">No ideas yet – be the first!</p>
       )}
       {ideas.map((idea) => (
-        <IdeaCard key={idea.id} idea={idea} currentUserId={user.id} />
+        <IdeaCard
+          key={idea.id}
+          idea={idea}
+          currentUserId={user.id}
+          myEmojis={myReactions[idea.id] ?? []}
+        />
       ))}
     </section>
   );

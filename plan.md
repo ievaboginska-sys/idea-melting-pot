@@ -94,14 +94,14 @@ Indekss: `ideas (created_at desc)`.
 - [ ] Pārbaude: ar 2 lietotājiem – B nevar labot/dzēst A ideju (arī RLS līmenī)
 
 ## Fāze 4 – Reakcijas
-- [ ] 4 pogas: 🔥 I'd build this, 🤯 Crazy, 😂 Funny, 💡 Smart, ar skaitu
-- [ ] Izcelta, ja es jau esmu nospiedis; klikšķis = pievienot / noņemt
-- [ ] Uz savām idejām pogas atslēgtas (skaiti redzami)
+- [x] 4 pogas: 🔥 I'd build this, 🤯 Crazy, 😂 Funny, 💡 Smart, ar skaitu
+- [x] Izcelta, ja es jau esmu nospiedis; klikšķis = pievienot / noņemt
+- [x] Uz savām idejām pogas atslēgtas (skaiti redzami)
 - [ ] Pārbaude: toggle strādā, dubultklikšķis nerada dublikātu (unique constraint)
 
 ## Fāze 5 – Leaderboard
-- [ ] `/leaderboard`: top 10 pēc 🔥 skaita (tikai ielogotiem, viesi → `/login`)
-- [ ] Navigācija headerī: Feed / Leaderboard
+- [x] `/leaderboard`: top 10 pēc 🔥 skaita (tikai ielogotiem, viesi → `/login`)
+- [x] Navigācija headerī: Feed / Leaderboard
 
 ## Fāze 6 – Deploy
 - [ ] `npm run build` lokāli bez kļūdām
